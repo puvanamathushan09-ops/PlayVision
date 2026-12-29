@@ -1,0 +1,56 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Secrets & credentials
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials*.json
+
+# Python
+server/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Node / Vite
+client/node_modules/
+client/dist/
+node_modules/
+dist/
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+tmp/
+
+# Database (future SQLite)
+*.db
+*.sqlite
+*.sqlite3
+
+# Media / uploaded videos (future)
+uploads/
+outputs/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
