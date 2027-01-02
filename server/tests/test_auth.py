@@ -41,15 +41,16 @@ async def _asgi_request(
         for k, v in headers.items():
             req_headers.append((k.lower().encode("latin-1"), v.encode("latin-1")))
 
+    path_only, _, query_str = path.partition("?")
     scope = {
         "type": "http",
         "asgi": {"version": "3.0"},
         "http_version": "1.1",
         "method": method.upper(),
         "scheme": "http",
-        "path": path,
-        "raw_path": path.encode("ascii"),
-        "query_string": b"",
+        "path": path_only,
+        "raw_path": path_only.encode("ascii"),
+        "query_string": query_str.encode("ascii"),
         "headers": req_headers,
         "client": (client_host, 12345),
     }
