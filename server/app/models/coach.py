@@ -36,6 +36,11 @@ class Coach(Base):
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
+    teams: Mapped[list["Team"]] = relationship(  # type: ignore[name-defined]
+        back_populates="coach",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
 
 
 class CoachSession(Base):
